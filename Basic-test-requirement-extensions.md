@@ -10,20 +10,20 @@
 
 It has very simple usage - just annotate test class with @CleanWorkspace annotation.
 ```java
-package reddeertest;
-		
+package org.jboss.reddeer.snippet.test;
+
 import org.jboss.reddeer.junit.runner.RedDeerSuite;
 import org.jboss.reddeer.requirements.cleanworkspace.CleanWorkspaceRequirement.CleanWorkspace;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-		
+
 @RunWith(RedDeerSuite.class)
 @CleanWorkspace
-public class Tests {
-			
+public class TestWithCleanWorkspaceRequirement {
+
 	@Test
 	public void testCase() {
-		//testCase logic
+		// here goes logic
 	}
 }
 ```
@@ -34,20 +34,20 @@ This simple example demonstrates cleaning workspace before test cases are execut
 Similar applies to OpenPerspectiveRequirement. Annotate test class with @OpenPerspective(JavaPerspective.class) annotation and Java perspective will be opened prior to test case execution.
 
 ```java
-package reddeertest;
-		
+package org.jboss.reddeer.snippet.test;
+
 import org.jboss.reddeer.junit.runner.RedDeerSuite;
 import org.jboss.reddeer.requirements.cleanworkspace.CleanWorkspaceRequirement.CleanWorkspace;
 import org.junit.Test;
 import org.junit.runner.RunWith;
-		
+
 @RunWith(RedDeerSuite.class)
-@OpenPerspective(JavaPerspective.class)
-public class Tests {
-			
+@CleanWorkspace
+public class TestWithCleanWorkspaceRequirement {
+
 	@Test
 	public void testCase() {
-		//testCase logic
+		// here goes logic
 	}
 }
 ```

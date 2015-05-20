@@ -5,17 +5,29 @@ Red Deer supports handling Secure Storage dialogs. Current implementation allows
 
 To disable secure storage, use following chunk of code:
 ```java
-    WorkbenchPreferenceDialog preferenceDialog = 
-      new WorkbenchPreferenceDialog();
-    StoragePreferencePage storagePage = new StoragePreferencePage();
+package org.jboss.reddeer.snippet.test.example;
 
-    preferenceDialog.open();
+import org.jboss.reddeer.eclipse.equinox.security.ui.StoragePreferencePage;
+import org.jboss.reddeer.eclipse.jdt.ui.WorkbenchPreferenceDialog;
+import org.jboss.reddeer.swt.api.TableItem;
+import org.junit.Test;
 
-    preferenceDialog.select(storagePage);
-    for (TableItem item: storagePage.getMasterPasswordProviders()) {
-        item.setChecked(enabled);
-    }
+public class SecureStorageExample {
 
-    storagePage.apply();
-    preferenceDialog.ok();
+	@Test
+	public void disableSecureStorage() {
+		WorkbenchPreferenceDialog preferenceDialog = new WorkbenchPreferenceDialog();
+		StoragePreferencePage storagePage = new StoragePreferencePage();
+
+		preferenceDialog.open();
+
+		preferenceDialog.select(storagePage);
+		for (TableItem item : storagePage.getMasterPasswordProviders()) {
+			item.setChecked(true);
+		}
+
+		storagePage.apply();
+		preferenceDialog.ok();
+	}
+}
 ```

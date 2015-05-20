@@ -8,21 +8,25 @@ The main interface to interact with editors in RedDeer is `Editor` from `org.jbo
 
 ## Usage
 ```java
-package test;
-//skipped imports
+package org.jboss.reddeer.snippet.test;
+
+import org.jboss.reddeer.junit.runner.RedDeerSuite;
+import org.jboss.reddeer.workbench.api.Editor;
+import org.jboss.reddeer.workbench.impl.editor.DefaultEditor;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
 @RunWith(RedDeerSuite.class)
-@SuiteClasses(TestClass.class)
-public class TestClass {
+public class EditorTest {
 
   @Test
   public void test(){
-    //Currently active editor will gain focus
-    new DefaultEditor(); 
-    //some logic here
-    //This will save&close currently active editor
-    new DefaultEditor().close(true); 
+    //Currently active editor will gain focus or the first available
+    Editor editor = new DefaultEditor(); 
+    // some logic here
+    // This will save&close currently active editor
+    editor.close(true); 
   }
-
 }
 ```
 This is the most basic test scenario. This test focuses currently active editor (editor which is currently visible), execute some desired actions and save&close the editor - `close(boolean save)`.
@@ -32,22 +36,25 @@ All editors extending AbstractEditor can use QuickFix assistant. QuickFix is alw
 
 ## Usage
 ```java
-package test;
-//skipped imports
+package org.jboss.reddeer.snippet.test;
+
+import org.jboss.reddeer.junit.runner.RedDeerSuite;
+import org.jboss.reddeer.workbench.api.Editor;
+import org.jboss.reddeer.workbench.impl.editor.DefaultEditor;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
 @RunWith(RedDeerSuite.class)
-@SuiteClasses(TestClass.class)
-public class TestClass {
+public class EditorTest {
 
   @Test
   public void test(){
-    TextEditor textEditor = new TextEditor();
-    //lets say that our editor contains JavaClass text
-    textEditor.selectText("JavaClass");
-    ContentAssistant ca = textEditor.openQuickFixContentAssistant();
-    ca.chooseProposal("Rename in file"));
-    ....
+    //Currently active editor will gain focus or the first available
+    Editor editor = new DefaultEditor(); 
+    // some logic here
+    // This will save&close currently active editor
+    editor.close(true); 
   }
-
 }
 ```
 
@@ -56,21 +63,25 @@ All editors extending AbstractEditor can use code assistant. Code Assist is alwa
 
 ## Usage
 ```java
-package test;
-//skipped imports
+package org.jboss.reddeer.snippet.test;
+
+import org.jboss.reddeer.junit.runner.RedDeerSuite;
+import org.jboss.reddeer.workbench.api.Editor;
+import org.jboss.reddeer.workbench.impl.editor.DefaultEditor;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
 @RunWith(RedDeerSuite.class)
-@SuiteClasses(TestClass.class)
-public class TestClass {
+public class EditorTest {
 
   @Test
   public void test(){
-    TextEditor textEditor = new TextEditor();
-    //open ContentAssistant
-    ContentAssistant ca = textEditor.openContentAssistant();
-    //choose some proposal
-    ca.chooseProposal("enum");
+    //Currently active editor will gain focus or the first available
+    Editor editor = new DefaultEditor(); 
+    // some logic here
+    // This will save&close currently active editor
+    editor.close(true); 
   }
-
 }
 ```
 
@@ -79,27 +90,25 @@ All editors extending AbstractEditor can use OpenOn assistant. OpenOn is always 
 
 ## Usage
 ```java
-package test;
-//skipped imports
+package org.jboss.reddeer.snippet.test;
+
+import org.jboss.reddeer.junit.runner.RedDeerSuite;
+import org.jboss.reddeer.workbench.api.Editor;
+import org.jboss.reddeer.workbench.impl.editor.DefaultEditor;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
 @RunWith(RedDeerSuite.class)
-@SuiteClasses(TestClass.class)
-public class TestClass {
+public class EditorTest {
 
   @Test
   public void test(){
-    //lets say that MyClass.java contains basic priltln hello world code
-    TextEditor textEditor = new TextEditor(MyClass.java);
-    //select println in editor
-    textEditor.selectText("println"); 
-    // open OpenOn assistant
-    ContentAssistant ca = textEditor.openOpenOnAssistant();
-    // choose some proposal
-    ca.chooseProposal("Open Declaration");
-    // for selected println, Open Declaration choice opens 
-    // PrintStream.class class
-    new TextEditor("PrintStream.class");
+    //Currently active editor will gain focus or the first available
+    Editor editor = new DefaultEditor(); 
+    // some logic here
+    // This will save&close currently active editor
+    editor.close(true); 
   }
-
 }
 ```
 
@@ -108,25 +117,24 @@ It's also possible to check validation markers. Also As-You-Type markers are sup
 
 ## Usage
 ```java
-package test;
-//skipped imports
+package org.jboss.reddeer.snippet.test;
+
+import org.jboss.reddeer.junit.runner.RedDeerSuite;
+import org.jboss.reddeer.workbench.api.Editor;
+import org.jboss.reddeer.workbench.impl.editor.DefaultEditor;
+import org.junit.Test;
+import org.junit.runner.RunWith;
+
 @RunWith(RedDeerSuite.class)
-@SuiteClasses(TestClass.class)
-public class TestClass {
+public class EditorTest {
 
   @Test
   public void test(){
-    //lets say that MyClass.java contains basic priltln hello world code
-    TextEditor textEditor = new TextEditor(MyClass.java);
-    //Change System to Systemx - we will artificially create some validation
-    //marker sice Systemx cannot be resolved
-    textEditor.setText(textEditor.getText().replace("System", "Systemx"));
-    textEditor.save();
-    //wait for validation
-    AbstractWait.sleep(TimePeriod.SHORT);
-    assertEquals("Systemx cannot be resolved", 
-       textEditor.getMarkers().get(0).getText());
+    //Currently active editor will gain focus or the first available
+    Editor editor = new DefaultEditor(); 
+    // some logic here
+    // This will save&close currently active editor
+    editor.close(true); 
   }
-
 }
 ```
