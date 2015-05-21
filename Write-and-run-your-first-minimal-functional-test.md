@@ -62,6 +62,7 @@ public class SimpleTest {
 ```
 [source code](https://github.com/jboss-reddeer/reddeer/blob/master/snippets/src/org/jboss/reddeer/snippet/test/SimpleTest.java)
 
+
 After you save the test's source file, you can run the test.
 
 ### Step 5 - Run the Test

@@ -33,3 +33,4 @@ public class SecureStorageExample {
 ```
 [source code](https://github.com/jboss-reddeer/reddeer/blob/master/snippets/src/org/jboss/reddeer/snippet/test/example/SecureStorageExample.java)
 
+

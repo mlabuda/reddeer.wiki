@@ -91,6 +91,7 @@ public class NewJavaClassWizardPage extends WizardPage {
 ```
 [source code](https://github.com/jboss-reddeer/reddeer/blob/master/plugins/org.jboss.reddeer.eclipse/src/org/jboss/reddeer/eclipse/jdt/ui/NewJavaClassWizardPage.java)
 
+
 As you can see the wizard page can exist as a standalone unit. So, you can instantiate a wizard page by yourself but you can still use the dialog's methods next, cancel, finish etc. 
 
 For accessing pages from wizard dialog you have to add these pages to the wizard by the method _addWizardPage(WizardPage page, int pageIndex)_. This approach allows you to add wizard pages at runtime. Then, you can get the page by calling _getWizardPage()_ (or by _getFirstPage()_ for the first page).
@@ -121,6 +122,7 @@ public class NewJavaClassWizardDialog extends NewWizardDialog {
 [source code](https://github.com/jboss-reddeer/reddeer/blob/master/plugins/org.jboss.reddeer.eclipse/src/org/jboss/reddeer/eclipse/jdt/ui/NewJavaClassWizardDialog.java)
 
 
+
 ### Example
 Example of using wizards in Red Deer framework
 
@@ -148,4 +150,5 @@ public class JavaWizardExample {
 }
 ```
 [source code](https://github.com/jboss-reddeer/reddeer/blob/master/snippets/src/org/jboss/reddeer/snippet/test/example/JavaWizardExample.java)
+
 

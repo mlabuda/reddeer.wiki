@@ -28,6 +28,7 @@ public class TestWithConfiguration {
 ```
 [source code](https://github.com/jboss-reddeer/reddeer/blob/master/snippets/src/org/jboss/reddeer/snippet/test/TestWithConfiguration.java)
 
+
 In this example, workspace will be cleaned (all projects from workspace will be deleted) and JavaBrowsingPerspective will be opened.
 ### User defined requirement annotations
 ####Definition of user defined annotations
@@ -67,6 +68,7 @@ public class TestRequirement implements Requirement<TestReq> {
 }
 ```
 [source code](https://github.com/jboss-reddeer/reddeer/blob/master/snippets/src/org/jboss/reddeer/snippet/requirement/simple/TestRequirement.java)
+
 
 Notice annotation `TestReq` being declared as inner class of `TestRequirement`. This is because RedDeer needs to know what enclosing class should he use for each particular annotation. This annotation will be passed to its enclosing class via `setDeclaration` method. This is for that cases, where annotation has some fields as shown in next example.
 ```java
@@ -109,6 +111,7 @@ public class TestRequirementWithField implements Requirement<TestReqWithField> {
 [source code](https://github.com/jboss-reddeer/reddeer/blob/master/snippets/src/org/jboss/reddeer/snippet/requirement/simple/TestRequirementWithField.java)
 
 
+
 ####Usage of user defined annotations
 Usage is pretty straightforward:
 ```java
@@ -133,6 +136,7 @@ public class TestsWithRequirements {
 }
 ```
 [source code](https://github.com/jboss-reddeer/reddeer/blob/master/snippets/src/org/jboss/reddeer/snippet/test/TestsWithRequirements.java)
+
 
 This will ensure, that both requirements could be fulfilled (`canFulfill()` returns __true__) and consequently _will_ be fulfilled. When any of requirements couldn't be fulfilled (`canFulfill()` returned __false__), no requirement will be ateempted to fulfill and this test will be skipped.
 

@@ -29,6 +29,7 @@ public class TestWithCleanWorkspaceRequirement {
 ```
 [source code](https://github.com/jboss-reddeer/reddeer/blob/master/snippets/src/org/jboss/reddeer/snippet/test/TestWithCleanWorkspaceRequirement.java)
 
+
 This simple example demonstrates cleaning workspace before test cases are executed.
 
 - OpenPerspectiveRequirement
@@ -55,6 +56,7 @@ public class TestWithOpenPerspectiveRequirement {
 }
 ```
 [source code](https://github.com/jboss-reddeer/reddeer/blob/master/snippets/src/org/jboss/reddeer/snippet/test/TestWithOpenPerspectiveRequirement.java)
+
 
 By default also Reset perspective command will be called for opened perspective. This can be disabled by setting reset parameter of the @OpenPerspective annotation to false. 
 <code><pre>@OpenPerspective(value=JavaPerspective.class , reset=false)</pre></code>
